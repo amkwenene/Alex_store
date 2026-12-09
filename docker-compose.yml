@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: alexstore-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: alexstore
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - alexstore_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d alexstore"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  alexstore_pgdata:
